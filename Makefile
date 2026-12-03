@@ -2,7 +2,7 @@
 # Task runners for this project's development lifecycle.
 #
 
-.PHONY: install build clean watch preview serve preview-ui preview-ui-serve lint lint-css lintcheck version help
+.PHONY: install build clean watch preview serve preview-ui preview-ui-serve lint lint-css linkcheck version help
 
 help:
 	@echo "Available targets:"
