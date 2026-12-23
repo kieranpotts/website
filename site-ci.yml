@@ -49,6 +49,9 @@ antora:
   # concern, not a local-dev one.
   extensions:
   - ./src/lib/feeds/extension.js
+  # Publishes components' modules/ROOT/static/ files (eg. standards' AGENTS.md
+  # files) verbatim at the component URL path. See src/lib/static-files/.
+  - ./src/lib/static-files/extension.js
   - ./src/lib/content-preview/extension.js
 
 asciidoc:

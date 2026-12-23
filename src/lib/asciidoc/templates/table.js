@@ -13,6 +13,7 @@
  * an autowidth table (no `cols`) stays free of it, left to the browser.
  */
 module.exports = ({ node }) => {
+  const id = node.getId()
   const rows = node.getRows()
   const title = node.getTitle()
   const stripes = node.getAttribute('stripes')
@@ -21,8 +22,9 @@ module.exports = ({ node }) => {
 
   if (title) html += `<div class="title">${title}</div>`
 
+  const idAttr = id ? ` id="${id}"` : ''
   const classAttr = stripes ? ` class="stripes-${stripes}"` : ''
-  html += `<table${classAttr}>`
+  html += `<table${idAttr}${classAttr}>`
   if (hasColumnWidths) {
     html += '<colgroup>'
     node.getColumns().forEach((column) => {

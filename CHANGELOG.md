@@ -10,6 +10,10 @@ via Netlify.
 
 ## [Unreleased]
 
+- Publish files from a content source's `modules/ROOT/static/` directory
+  verbatim, eg. `/standards/002/AGENTS.md`, via the new `static-files` Antora
+  extension. Serve them as UTF-8 Markdown via `_headers`.
+
 ## [1.0.0] - 2026-11-25
 
 - Run the `run/*` scripts natively, under the Node.js version pinned in

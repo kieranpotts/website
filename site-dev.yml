@@ -64,6 +64,9 @@ antora:
   # Keep in sync with site-ci.yml.
   extensions:
   - ./src/lib/feeds/extension.js
+  # Publishes components' modules/ROOT/static/ files (eg. standards' AGENTS.md
+  # files) verbatim at the component URL path. See src/lib/static-files/.
+  - ./src/lib/static-files/extension.js
 
 asciidoc:
   # Custom block-level HTML converters.

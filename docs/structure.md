@@ -24,6 +24,11 @@
   Antora extension that generates the RSS/Atom/JSON feeds from the aggregated
   blog content at build time.
 
+- **`src/lib/static-files/`** \
+  Antora extension that publishes files from a component's
+  `modules/ROOT/static/` directory verbatim at the component's URL path, eg.
+  the standards' `static/002/AGENTS.md` at `/standards/002/AGENTS.md`.
+
 - **`src/lib/content-preview/`** \
   Antora extension that overrides the `essays` content source's branch from
   `ESSAYS_BRANCH`, when set, for one-off previews of draft blog posts. No-op

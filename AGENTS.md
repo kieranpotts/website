@@ -50,6 +50,10 @@ AsciiDoc block converters, both maintained in this repository.
 - **`src/lib/feeds/`** — Antora extension that generates the RSS/Atom/JSON feeds
   from the aggregated essays at build time.
 
+- **`src/lib/static-files/`** — Antora extension that publishes files from a
+  component's `modules/ROOT/static/` directory verbatim at the component's URL
+  path, eg. standards' `static/002/AGENTS.md` at `/standards/002/AGENTS.md`.
+
 - **`site-dev.yml`**, **`site-ci.yml`** — Antora playbooks for local
   development and production. Netlify and CI use `.site-ci.yml`.
 
