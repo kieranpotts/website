@@ -145,8 +145,8 @@ version.
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-28: AsciiDoc**](https://kieranpotts.com/standards/028)
-- [**TS-38: Node.js Applications**](https://kieranpotts.com/standards/038)
-- [**TS-36: ECMAScript (JavaScript/TypeScript)**](https://kieranpotts.com/standards/036)
-- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025)
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
+- [**TS-28: AsciiDoc**](https://kieranpotts.com/standards/028/AGENTS.md)
+- [**TS-38: Node.js Applications**](https://kieranpotts.com/standards/038/AGENTS.md)
+- [**TS-36: ECMAScript (JavaScript/TypeScript)**](https://kieranpotts.com/standards/036/AGENTS.md)
+- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025/AGENTS.md)
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)
