@@ -140,6 +140,9 @@ version.
   so changes there must be pushed to their published branches before they
   appear here.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
