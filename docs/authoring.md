@@ -112,8 +112,8 @@ TS-39, the conventions below take precedence. In particular:
   - `fill="currentColor"` to inherit the document's font color.
 
 - If a label doesn't fit the diagram's original column width at the target font
-  size, consider wrapping it onto multiple lines with `<tspan x="..." dy="...">`,
-  rather than widening the SVG's viewBox.
+  size, consider wrapping it onto multiple lines with
+  `<tspan x="..." dy="...">`, rather than widening the SVG's viewBox.
 
 - Labels MUST use a base font size of 14px, `font-size="14"`, set on each
   `<text>` element. Keeping one size across every diagram means labels render
@@ -146,11 +146,10 @@ TS-39, the conventions below take precedence. In particular:
 
 - Simple diagrams should have no hardcoded colors — no literal hex/rgb/hsl
   values, other than the `var()` fallback for paper fills described below.
-  Instead, every fill and stroke must theme itself off the parent page.
-  The exception is for diagrams where color itself carries meaning. These
-  diagrams MAY use literal color values. They SHOULD still pick values that
-  work in both light and dark themes (eg. via `light-dark()` or a light/dark-safe
-  palette).
+  Instead, every fill and stroke must theme itself off the parent page. The
+  exception is for diagrams where color itself carries meaning. These diagrams
+  MAY use literal color values. They SHOULD still pick values that work in both
+  light and dark themes (eg. via `light-dark()` or a light/dark-safe palette).
 
   The RECOMMENDED pattern sets the light-theme hex value as the presentation
   attribute, and overrides it with `light-dark()` in the element's own `style`
@@ -166,15 +165,15 @@ TS-39, the conventions below take precedence. In particular:
   A `style` attribute on a child element is fine. Only the root `<svg>`'s
   `style` is stripped on build, and the ban on `<style>` blocks still applies.
 
-- All foreground shapes and labels use `fill="currentColor"` / `stroke="currentColor"`,
-  except where the color exception above applies.
+- All foreground shapes and labels use `fill="currentColor"` /
+  `stroke="currentColor"`, except where the color exception above applies.
 
-- Neutral tint fills — greys or other low-contrast shades used only to group
-  or set off areas, including `light-dark()` greys — SHOULD NOT be used. A shape
-  is either unfilled (`fill="none"`), filled with paper
-  (`var(--base-page, #ffffff)`), or filled solid with `currentColor`. Grouping is
-  shown with outlines, dashed borders, or position instead. A tint MAY be used
-  only when there's a good reason that those can't serve, and that reason
+- Neutral tint fills — greys or other low-contrast shades used only to group or
+  set off areas, including `light-dark()` greys — SHOULD NOT be used. A shape is
+  either unfilled (`fill="none"`), filled with paper
+  (`var(--base-page, #ffffff)`), or filled solid with `currentColor`. Grouping
+  is shown with outlines, dashed borders, or position instead. A tint MAY be
+  used only when there's a good reason that those can't serve, and that reason
   SHOULD be recorded in an XML comment in the SVG.
 
 - Diagrams MUST use clean, geometric shapes: straight lines, true rectangles,
@@ -184,10 +183,10 @@ TS-39, the conventions below take precedence. In particular:
   strokes, so they can't follow the stroke rule below, and they bloat the file.
 
 - Shapes that need an opaque "paper" fill — a box that masks lines behind it, or
-  a label knocked out of a solid `currentColor` shape — MUST use the theme's page
-  background token, `var(--base-page, #ffffff)`. This is the one place a literal
-  color value is allowed in a simple diagram, and only as the fallback argument
-  of `var()`, never on its own.
+  a label knocked out of a solid `currentColor` shape — MUST use the theme's
+  page background token, `var(--base-page, #ffffff)`. This is the one place a
+  literal color value is allowed in a simple diagram, and only as the fallback
+  argument of `var()`, never on its own.
 
   The fallback is REQUIRED. The `--base-page` custom property only exists when
   the SVG is inlined into a page built with this site's theme. Anywhere else —
@@ -195,9 +194,9 @@ TS-39, the conventions below take precedence. In particular:
   preview, or re-importing into Draw.io — the property is undefined. A `fill`
   referencing an undefined property with no fallback does not render as
   transparent. It inherits the SVG's initial fill, which is black, so every
-  paper shape becomes a solid black block that hides the `currentColor` ink
-  on top of it. The white fallback keeps the source file legible outside the
-  site, matching the default black-on-white rendering of `currentColor` there.
+  paper shape becomes a solid black block that hides the `currentColor` ink on
+  top of it. The white fallback keeps the source file legible outside the site,
+  matching the default black-on-white rendering of `currentColor` there.
 
 - Strokes MUST be 2px (`stroke-width="2"`) and `currentColor`. This applies to
   every stroked element, not only closed shapes: box outlines, connector and
@@ -280,9 +279,9 @@ only uses the alt text as a fallback if it can't read the SVG file. Screen
 readers get the diagram's accessible name from the SVG's own `<title>` element
 instead, so that's where the description belongs.
 
-This gives the diagrams the highest possible level of cross-browser compatibility
-for light/dark mode switches and font inheritance. This has the following
-consequences.
+This gives the diagrams the highest possible level of cross-browser
+compatibility for light/dark mode switches and font inheritance. This has the
+following consequences.
 
 - Asciidoctor's SVG inliner (`opts=inline`) strips the `style` attribute from
   the root `<svg>` element on build.

@@ -7,9 +7,9 @@ The `_redirects` and `_headers` files emitted into `public/` from `src/static/`
 preserve the site's legacy URLs and set the HSTS policy.
 
 Production is also rebuilt nightly (02:00 UTC) by the `netlify-build.yaml`
-workflow, which POSTs to a Netlify build hook, stored in the `NETLIFY_BUILD_HOOK`
-secret. This pulls in new content pushed to the blog/garden/bookmarks
-sub-repositories.
+workflow, which POSTs to a Netlify build hook, stored in the
+`NETLIFY_BUILD_HOOK` secret. This pulls in new content pushed to the
+blog/garden/bookmarks sub-repositories.
 
 Production builds can also be run manually from the GitHub Actions UI.
 
@@ -63,14 +63,16 @@ set it up from scratch .
     **continuous deployment**. Confirm the production branch is `latest/dev`.
     Under **branch deploys**, add `latest/netlify-preview`.
 
-3.  Create a build hook scoped to the deploy branch. Go to **site configuration**
-    → **build & deploy** → **build hooks** → **add build hook**. Name it, eg.
-    `content-preview`. Set the **branch to build** to `latest/netlify-preview`.
-    Save and copy the generated URL.
+3.  Create a build hook scoped to the deploy branch. Go to
+    **site configuration** → **build & deploy** → **build hooks** →
+    **add build hook**. Name it, eg. `content-preview`. Set the
+    **branch to build** to `latest/netlify-preview`. Save and copy the generated
+    URL.
 
-4.  Store the hook URL as a GitHub secret. In this GitHub repo, go to **settings**
-    **secrets and variables** → **actions** → **new repository secret**. Set
-    the name of the secret to `NETLIFY_PREVIEW_HOOK`.
+4.  Store the hook URL as a GitHub secret. In this GitHub repo, go to
+    **settings** **secrets and variables** → **actions** →
+    **new repository secret**. Set the name of the secret to
+    `NETLIFY_PREVIEW_HOOK`.
 
 No Netlify API token or site ID is needed. The build hook URL alone is enough
 to trigger a build via `curl`.

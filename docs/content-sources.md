@@ -1,7 +1,8 @@
 # 📚 Content sources
 
 The site aggregates five content sources at build time. The blog, standards,
-garden, and bookmarks are public repositories referenced by URL in the playbooks.
+garden, and bookmarks are public repositories referenced by URL in the
+playbooks.
 
 | Source         | Repository                                                        | Branch       | Published under |
 |----------------|-------------------------------------------------------------------|--------------|-----------------|
