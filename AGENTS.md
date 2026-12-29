@@ -35,8 +35,9 @@ AsciiDoc block converters, both maintained in this repository.
   component).
 
 - **`src/static/`** — Supplemental files that are published to the site root,
-  eg. Netlify `_redirects` and `_headers` files, plus `robots.txt`, `favicon.ico`,
-  and `.xsl` stylesheets for the news feeds. See `./src/static/ui.yml`.
+  eg. Netlify `_redirects` and `_headers` files, plus `robots.txt`,
+  `favicon.ico`, and `.xsl` stylesheets for the news feeds. See
+  `./src/static/ui.yml`.
 
 - **`src/ui/`** — The custom Antora UI theme. Built by `gulpfile.js` into
   `src/ui/dist/`, which is Git-ignored. `src/ui/preview/` is a standalone
@@ -44,8 +45,8 @@ AsciiDoc block converters, both maintained in this repository.
   `src/ui/README.md`.
 
 - **`src/lib/asciidoc/`** — Custom AsciiDoc block converters that emit semantic
-  HTML — `<figure>`, `<blockquote>`, etc. — and wired in via the Antora playbooks'
-  `asciidoc.extensions` config.
+  HTML — `<figure>`, `<blockquote>`, etc. — and wired in via the Antora
+  playbooks' `asciidoc.extensions` config.
 
 - **`src/lib/feeds/`** — Antora extension that generates the RSS/Atom/JSON feeds
   from the aggregated essays at build time.
@@ -123,14 +124,17 @@ version.
 - **`mise exec -- npm run bundle:ui`** — Build the UI theme into
   `src/ui/dist/`.
 
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
+
 ## Rules
 
 - This working tree is a Git worktree, which Antora's aggregator (which uses
   isomorphic-git internally) cannot read directly. Local dev (`site-dev.yml`)
   therefore reads the sibling bare repo (`../.bare`) on `latest/dev`, so local
-  builds reflect only committed content on the default branch. The theme showcase
-  works around the same limitation by snapshotting `src/ui/preview/` into a
-  throwaway `tmp` repo.
+  builds reflect only committed content on the default branch. The theme
+  showcase works around the same limitation by snapshotting `src/ui/preview/`
+  into a throwaway `tmp` repo.
 
 - The UI bundle MUST contain `ui.yml` at its root. Antora rejects a bundle
   without it. It is at `src/ui/ui.yml` and copied into `src/ui/dist/`.

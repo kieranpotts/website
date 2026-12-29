@@ -2,7 +2,7 @@
 # Task runners for this project's development lifecycle.
 #
 
-.PHONY: install build clean watch preview serve preview-ui preview-ui-serve lint lint-css linkcheck version help
+.PHONY: install build clean watch preview serve preview-ui preview-ui-serve lint lint-css linkcheck version format help
 
 help:
 	@echo "Available targets:"
@@ -18,6 +18,7 @@ help:
 	@echo "  lint-css          - Lint the UI theme's stylesheets with stylelint"
 	@echo "  linkcheck         - Serve the built site and crawl it for broken links. Run 'make build' first"
 	@echo "  version           - Tag a new version"
+	@echo "  format            - Format the Markdown files"
 	@echo "  help              - Show this help message"
 
 install:
@@ -55,3 +56,6 @@ linkcheck:
 
 version:
 	./run/version
+
+format:
+	./run/format
