@@ -9,6 +9,10 @@ const File = require('vinyl')
  * Example: standards' `src/modules/ROOT/static/002/AGENTS.md` is published at
  * `/standards/002/AGENTS.md`.
  *
+ * Paths with a file or folder name that starts with an underscore are
+ * skipped, eg. `static/_060/AGENTS.md`. This matches how Antora treats
+ * underscore-prefixed pages, images, and attachments — it ignores them.
+ *
  * Only the ROOT module is handled. Registered under `antora.extensions`.
  */
 
@@ -23,7 +27,9 @@ module.exports.register = function register (context) {
       for (const file of files) {
         const path = file.path.replace(/\\/g, '/')
         if (!path.startsWith(STATIC_DIR)) continue
-        captured.push({ out: `${name}/${path.slice(STATIC_DIR.length)}`, contents: file.contents })
+        const relative = path.slice(STATIC_DIR.length)
+        if (relative.split('/').some((segment) => segment.startsWith('_'))) continue
+        captured.push({ out: `${name}/${relative}`, contents: file.contents })
       }
     }
   })

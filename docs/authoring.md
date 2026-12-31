@@ -1,5 +1,28 @@
 # ✍️ Authoring
 
+## Unpublished drafts
+
+To commit content without publishing it, prefix its file or folder name with an
+underscore, eg. `pages/_my-draft.adoc` or `static/_060/AGENTS.md`. This works in
+every content source: home, essays, standards, garden, and bookmarks.
+
+Drafts are left out of the built site, the sitemaps, and the feeds. To publish a
+draft, simply remove the prefix.
+
+Antora does this natively for pages, images, and attachments. The
+`src/lib/static-files/` extension applies the same rule to `static/` files, too.
+
+Note the following.
+
+- Published pages and navigation files MUST NOT link to a draft. The xref will
+  not resolve, which fails `make lint` and CI.
+
+- Drafts are also left out of Netlify previews. To preview a draft, remove the
+  prefix on the branch being previewed.
+
+- Drafts are not private. The content repositories are public, so a draft can be
+  read on GitHub as soon as it is pushed.
+
 ## Diagrams-as-code
 
 Mermaid blocks (`[mermaid]`) render as diagrams on the client-side. PlantUML
